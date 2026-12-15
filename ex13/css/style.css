@@ -1,0 +1,53 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: #F1F2F6;
+}
+
+.khung-bai {
+  width: 450px;
+  max-width: 100%;
+  text-align: center;
+}
+
+/* Khung đồng hồ */
+.dong-ho {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 30px 16px;
+  background: #000000;
+  border-radius: 12px;
+}
+
+.dong-ho img {
+  width: 11%;
+  height: auto;
+}
+
+.dong-ho .hai-cham {
+  width: 5%;
+}
+
+/* Lời chào */
+.chao {
+  display: inline-block;
+  width: 88%;
+  margin-top: 40px;
+  padding: 16px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  color: #C62828;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 9vw, 44px);
+}
