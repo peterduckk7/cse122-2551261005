@@ -1,0 +1,95 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: #fff7ed;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.the-dk {
+  width: 560px;
+  max-width: 100%;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  color: #c2410c;
+  font-size: 20px;
+}
+
+.mo-ta {
+  margin: 4px 0 18px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: #374151;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+input.loi {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+input.ok {
+  border-color: #16a34a;
+  background: #ffffff;
+}
+
+.tb {
+  min-height: 18px;
+  margin: 4px 0 8px;
+  font-size: 12px;
+}
+
+.tb.loi {
+  color: #dc2626;
+}
+
+.tb.ok {
+  color: #16a34a;
+}
+
+button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #c2410c;
+  color: #FFFFFF;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.thanh-cong {
+  margin-top: 10px;
+  color: #16a34a;
+  text-align: center;
+  font-size: 14px;
+}
