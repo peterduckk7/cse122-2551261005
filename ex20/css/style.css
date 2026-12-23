@@ -255,3 +255,59 @@ body {
 .effect-button.is-active:hover {
   background-color: var(--color-active-blue-hover);
 }
+
+/* 13 CSS3 Filter, Transform & SVG Filter presets */
+.preview-image.effect-gray {
+  filter: grayscale(1);
+}
+
+.preview-image.effect-xray {
+  filter: grayscale(1) invert(1) contrast(1.25);
+}
+
+.preview-image.effect-invert {
+  filter: invert(1);
+}
+
+.preview-image.effect-fliph {
+  transform: scaleX(-1);
+}
+
+.preview-image.effect-flipv {
+  transform: scaleY(-1);
+}
+
+.preview-image.effect-glow {
+  filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.95))
+    drop-shadow(0 0 24px rgba(255, 165, 0, 0.7))
+    brightness(1.08);
+}
+
+.preview-image.effect-shadow {
+  filter: drop-shadow(6px 6px 8px rgba(0, 0, 0, 0.8));
+}
+
+.preview-image.effect-bold-shadow {
+  filter: drop-shadow(10px 10px 0 rgba(0, 0, 0, 0.92))
+    drop-shadow(14px 14px 12px rgba(0, 0, 0, 0.65));
+}
+
+.preview-image.effect-dropshadow {
+  filter: drop-shadow(8px 10px 4px rgba(13, 110, 253, 0.8));
+}
+
+.preview-image.effect-blur {
+  filter: blur(4px);
+}
+
+.preview-image.effect-wave {
+  filter: url(#wave-filter);
+}
+
+.preview-image.effect-mask {
+  filter: brightness(0) saturate(100%) invert(82%) sepia(54%) saturate(750%) hue-rotate(358deg) brightness(102%) contrast(102%);
+}
+
+.preview-image.effect-alpha {
+  filter: opacity(0.45);
+}
