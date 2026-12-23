@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light dark;
+  --table-card-max-width: 960px;
+  --table-card-radius: 12px;
+  --dark-card-surface: #1e293b;
+  --dark-card-border: #334155;
+}
+
+.student-card {
+  max-width: var(--table-card-max-width);
+  margin-inline: auto;
+  border-radius: var(--table-card-radius);
+}
+
+@media (prefers-color-scheme: dark) {
+  .student-card {
+    background-color: var(--dark-card-surface);
+    border-color: var(--dark-card-border);
+  }
+}
+
+@media (max-width: 576px) {
+  .student-card .card-body {
+    padding: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-link,
+  .table tr {
+    transition: none;
+  }
+}
