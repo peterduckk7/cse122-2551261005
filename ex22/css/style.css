@@ -1,0 +1,212 @@
+:root {
+  color-scheme: light dark;
+
+  /* Light theme tokens (spec exact hex values) */
+  --nen: #ffffff;
+  --chu: #0f172a;
+  --the: #f1f5f9;
+  --vien: #e2e8f0;
+  --nhan: #2563eb;
+
+  /* English semantic aliases mapped to the active theme tokens */
+  --color-bg: var(--nen);
+  --color-text: var(--chu);
+  --color-card: var(--the);
+  --color-border: var(--vien);
+  --color-accent: var(--nhan);
+  --color-switch-track: #cbd5e1;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-card: 12px;
+  --switch-width: 64px;
+  --switch-height: 32px;
+  --knob-size: 24px;
+}
+
+/* Dark theme override on body.toi / body.dark-mode */
+body.toi,
+body.dark-mode {
+  color-scheme: dark;
+  --nen: #0f172a;
+  --chu: #e2e8f0;
+  --the: #1e293b;
+  --vien: #334155;
+  --nhan: #60a5fa;
+
+  --color-bg: var(--nen);
+  --color-text: var(--chu);
+  --color-card: var(--the);
+  --color-border: var(--vien);
+  --color-accent: var(--nhan);
+  --color-switch-track: var(--nhan);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode):not(.toi) {
+    color-scheme: dark;
+    --nen: #0f172a;
+    --chu: #e2e8f0;
+    --the: #1e293b;
+    --vien: #334155;
+    --nhan: #60a5fa;
+
+    --color-bg: var(--nen);
+    --color-text: var(--chu);
+    --color-card: var(--the);
+    --color-border: var(--vien);
+    --color-accent: var(--nhan);
+    --color-switch-track: var(--nhan);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-block-size: 100dvh;
+  padding: 28px 18px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.55;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.theme-showcase {
+  width: 100%;
+  max-width: 780px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block-end: 16px;
+  margin-block-end: 20px;
+  border-bottom: 1px solid var(--color-border);
+  transition: border-color 0.35s ease;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Pill Toggle Switch (64px x 32px) */
+.toggle-switch {
+  position: relative;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  padding: 4px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-switch-track);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-switch:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.toggle-knob {
+  display: block;
+  width: var(--knob-size);
+  height: var(--knob-size);
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+.toggle-switch[aria-checked="true"] .toggle-knob {
+  transform: translateX(32px);
+}
+
+.feature-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feature-card {
+  padding: 18px 20px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+}
+
+.card-heading {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  transition: color 0.35s ease;
+}
+
+.card-description {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.theme-status {
+  margin: 18px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.82;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 18px 14px;
+  }
+
+  .feature-card {
+    padding: 15px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .top-bar,
+  .toggle-switch,
+  .toggle-knob,
+  .feature-card,
+  .card-heading {
+    transition: none;
+  }
+
+  .feature-card:hover {
+    transform: none;
+  }
+}
