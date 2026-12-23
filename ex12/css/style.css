@@ -1,0 +1,432 @@
+:root {
+  color-scheme: light dark;
+
+  /* Raw color palette tokens */
+  --color-red-light: #C62828;
+  --color-red-dark: #FF7B7B;
+  --color-blue-light: #1565C0;
+  --color-blue-dark: #64B5F6;
+
+  --color-page-bg-light: #EEF1F5;
+  --color-page-bg-dark: #0F141A;
+
+  --color-card-bg-light: rgba(255, 255, 255, 0.94);
+  --color-card-bg-dark: rgba(24, 30, 38, 0.95);
+
+  --color-sheet-bg-light: #FFFFFF;
+  --color-sheet-bg-dark: #1F2732;
+
+  --color-sheet-border-light: #CCCCCC;
+  --color-sheet-border-dark: #3B4756;
+
+  --color-input-bg-light: #FFFFFF;
+  --color-input-bg-dark: #151B23;
+
+  --color-input-border-light: #CBD5E1;
+  --color-input-border-dark: #475569;
+
+  --color-text-light: #1E293B;
+  --color-text-dark: #F1F5F9;
+
+  --color-muted-light: #64748B;
+  --color-muted-dark: #94A3B8;
+
+  --color-button-bg-light: #5C6670;
+  --color-button-bg-dark: #3B82F6;
+  --color-button-hover-light: #475059;
+  --color-button-hover-dark: #2563EB;
+  --color-button-text-light: #FFFFFF;
+  --color-button-text-dark: #FFFFFF;
+
+  --color-error-bg-light: #FDECEC;
+  --color-error-bg-dark: rgba(198, 40, 40, 0.18);
+
+  --color-toggle-bg-light: #F1F5F9;
+  --color-toggle-bg-dark: #2A3441;
+
+  --shadow-card-light: 0 10px 28px rgba(15, 23, 42, 0.12);
+  --shadow-card-dark: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  /* Active semantic tokens (light default) */
+  --color-accent-red: var(--color-red-light);
+  --color-accent-blue: var(--color-blue-light);
+  --color-page-bg: var(--color-page-bg-light);
+  --color-card-bg: var(--color-card-bg-light);
+  --color-sheet-bg: var(--color-sheet-bg-light);
+  --color-sheet-border: var(--color-sheet-border-light);
+  --color-input-bg: var(--color-input-bg-light);
+  --color-input-border: var(--color-input-border-light);
+  --color-text: var(--color-text-light);
+  --color-muted: var(--color-muted-light);
+  --color-button-bg: var(--color-button-bg-light);
+  --color-button-hover: var(--color-button-hover-light);
+  --color-button-text: var(--color-button-text-light);
+  --color-error-bg: var(--color-error-bg-light);
+  --color-toggle-bg: var(--color-toggle-bg-light);
+  --shadow-card: var(--shadow-card-light);
+  --bg-pattern-image: url("../images/background-pattern.gif");
+
+  /* Typography & layout tokens */
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-card: 10px;
+  --radius-form: 8px;
+  --radius-control: 6px;
+  --space-sm: 10px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --card-max-width: 420px;
+}
+
+/* Fallback for browsers without light-dark() support */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-accent-red: var(--color-red-dark);
+    --color-accent-blue: var(--color-blue-dark);
+    --color-page-bg: var(--color-page-bg-dark);
+    --color-card-bg: var(--color-card-bg-dark);
+    --color-sheet-bg: var(--color-sheet-bg-dark);
+    --color-sheet-border: var(--color-sheet-border-dark);
+    --color-input-bg: var(--color-input-bg-dark);
+    --color-input-border: var(--color-input-border-dark);
+    --color-text: var(--color-text-dark);
+    --color-muted: var(--color-muted-dark);
+    --color-button-bg: var(--color-button-bg-dark);
+    --color-button-hover: var(--color-button-hover-dark);
+    --color-button-text: var(--color-button-text-dark);
+    --color-error-bg: var(--color-error-bg-dark);
+    --color-toggle-bg: var(--color-toggle-bg-dark);
+    --shadow-card: var(--shadow-card-dark);
+    --bg-pattern-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  }
+}
+
+/* Explicit dark override */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-accent-red: var(--color-red-dark);
+  --color-accent-blue: var(--color-blue-dark);
+  --color-page-bg: var(--color-page-bg-dark);
+  --color-card-bg: var(--color-card-bg-dark);
+  --color-sheet-bg: var(--color-sheet-bg-dark);
+  --color-sheet-border: var(--color-sheet-border-dark);
+  --color-input-bg: var(--color-input-bg-dark);
+  --color-input-border: var(--color-input-border-dark);
+  --color-text: var(--color-text-dark);
+  --color-muted: var(--color-muted-dark);
+  --color-button-bg: var(--color-button-bg-dark);
+  --color-button-hover: var(--color-button-hover-dark);
+  --color-button-text: var(--color-button-text-dark);
+  --color-error-bg: var(--color-error-bg-dark);
+  --color-toggle-bg: var(--color-toggle-bg-dark);
+  --shadow-card: var(--shadow-card-dark);
+  --bg-pattern-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+}
+
+/* Explicit light override */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Modern CSS light-dark() & meta color-scheme sync */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --color-accent-red: light-dark(var(--color-red-light), var(--color-red-dark));
+    --color-accent-blue: light-dark(var(--color-blue-light), var(--color-blue-dark));
+    --color-page-bg: light-dark(var(--color-page-bg-light), var(--color-page-bg-dark));
+    --color-card-bg: light-dark(var(--color-card-bg-light), var(--color-card-bg-dark));
+    --color-sheet-bg: light-dark(var(--color-sheet-bg-light), var(--color-sheet-bg-dark));
+    --color-sheet-border: light-dark(var(--color-sheet-border-light), var(--color-sheet-border-dark));
+    --color-input-bg: light-dark(var(--color-input-bg-light), var(--color-input-bg-dark));
+    --color-input-border: light-dark(var(--color-input-border-light), var(--color-input-border-dark));
+    --color-text: light-dark(var(--color-text-light), var(--color-text-dark));
+    --color-muted: light-dark(var(--color-muted-light), var(--color-muted-dark));
+    --color-button-bg: light-dark(var(--color-button-bg-light), var(--color-button-bg-dark));
+    --color-button-hover: light-dark(var(--color-button-hover-light), var(--color-button-hover-dark));
+    --color-button-text: light-dark(var(--color-button-text-light), var(--color-button-text-dark));
+    --color-error-bg: light-dark(var(--color-error-bg-light), var(--color-error-bg-dark));
+    --color-toggle-bg: light-dark(var(--color-toggle-bg-light), var(--color-toggle-bg-dark));
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: var(--space-md);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-page-bg);
+  background-image: var(--bg-pattern-image);
+  background-repeat: repeat;
+  background-size: 24px 24px;
+  line-height: 1.5;
+  accent-color: var(--color-accent-blue);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.calendar-app {
+  width: 100%;
+  max-width: var(--card-max-width);
+  padding: var(--space-lg);
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-block-end: var(--space-md);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-accent-blue);
+  letter-spacing: 0.01em;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-sheet-border);
+  border-radius: 999px;
+  background-color: var(--color-toggle-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent-blue);
+}
+
+.theme-toggle:active {
+  transform: scale(0.97);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--color-accent-blue);
+  outline-offset: 2px;
+}
+
+/* Traditional tear-off calendar sheet */
+.calendar-sheet {
+  padding: 20px var(--space-md);
+  border: 1px solid var(--color-sheet-border);
+  border-radius: var(--radius-form);
+  background-color: var(--color-sheet-bg);
+  text-align: center;
+  font-family: var(--font-serif);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.calendar-sheet.is-updating {
+  transform: scale(0.985);
+  opacity: 0.82;
+}
+
+.calendar-year {
+  color: var(--color-accent-red);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.calendar-month {
+  color: var(--color-accent-blue);
+  font-size: 18px;
+  font-weight: 700;
+  margin-block-start: 2px;
+}
+
+.calendar-day {
+  color: var(--color-accent-red);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-block: 6px;
+}
+
+.calendar-weekday {
+  color: var(--color-accent-blue);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Dynamic time-based greeting */
+.greeting-message {
+  color: var(--color-accent-red);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 600;
+  text-align: center;
+  margin: var(--space-md) 0;
+}
+
+/* Lookup form */
+.calendar-form {
+  padding: 14px 12px;
+  border: 2px solid var(--color-accent-blue);
+  border-radius: var(--radius-form);
+  background-color: var(--color-sheet-bg);
+}
+
+.form-row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 68px;
+  min-width: 0;
+}
+
+.field-group--year {
+  flex: 1.25 1 86px;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-input-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: max(1rem, 1em);
+  text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.field-input:focus-visible {
+  outline: 3px solid var(--color-accent-blue);
+  outline-offset: 1px;
+  border-color: var(--color-accent-blue);
+}
+
+.field-input:is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--color-accent-red);
+  background-color: var(--color-error-bg);
+}
+
+.submit-button {
+  flex: 0 0 auto;
+  min-width: 72px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--radius-control);
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.submit-button:hover {
+  background-color: var(--color-button-hover);
+}
+
+.submit-button:active {
+  transform: scale(0.97);
+}
+
+.submit-button:focus-visible {
+  outline: 3px solid var(--color-accent-blue);
+  outline-offset: 2px;
+}
+
+.form-error {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-error-bg);
+  color: var(--color-accent-red);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+@media (max-width: 460px) {
+  .calendar-app {
+    padding: var(--space-md);
+  }
+
+  .form-row {
+    flex-wrap: wrap;
+  }
+
+  .field-group,
+  .field-group--year {
+    flex: 1 1 84px;
+  }
+
+  .submit-button {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .calendar-sheet,
+  .field-input,
+  .submit-button {
+    transition: none;
+  }
+}
