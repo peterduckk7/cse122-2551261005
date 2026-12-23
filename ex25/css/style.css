@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light dark;
+  --card-image-height: 180px;
+  --card-hover-lift: -4px;
+  --hero-dark-bg: #1e293b;
+}
+
+.card-img-top {
+  height: var(--card-image-height);
+  object-fit: cover;
+}
+
+.destination-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(var(--card-hover-lift));
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-banner {
+    background-color: var(--hero-dark-bg);
+    color: #f1f5f9;
+  }
+}
+
+@media (max-width: 576px) {
+  .card-img-top {
+    height: 168px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destination-card {
+    transition: none;
+  }
+
+  .destination-card:hover {
+    transform: none;
+  }
+}
