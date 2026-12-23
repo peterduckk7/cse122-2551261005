@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ứng dụng chuyển đổi giao diện Sáng / Tối hiện đại sử dụng hệ thống biến CSS Custom Properties, nút gạt Toggle Switch và hiệu ứng chuyển màu mượt mà.">
+  <meta name="color-scheme" content="light dark">
+  <title>Bài 22: Chuyển đổi giao diện Sáng / Tối với CSS Variables &amp; JS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="theme-showcase">
+    <header class="top-bar">
+      <h1 class="page-title">Chế độ Tối / Sáng</h1>
+      <button
+        type="button"
+        class="toggle-switch"
+        id="theme-switch"
+        role="switch"
+        aria-checked="false"
+        aria-label="Bật hoặc tắt chế độ giao diện tối"
+      >
+        <span class="toggle-knob" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <section class="feature-cards" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="visually-hidden">Các kỹ thuật chính trong chế độ Sáng và Tối</h2>
+
+      <article class="feature-card">
+        <h3 class="card-heading">Biến CSS (CSS Variables)</h3>
+        <p class="card-description">Toàn bộ màu sắc được khai báo trong :root và ghi đè bằng class .toi.</p>
+      </article>
+
+      <article class="feature-card">
+        <h3 class="card-heading">Chuyển đổi bằng JavaScript</h3>
+        <p class="card-description">Nút gạt thêm/bỏ class .toi trên &lt;body&gt; — mọi thành phần tự đổi màu.</p>
+      </article>
+
+      <article class="feature-card">
+        <h3 class="card-heading">Chuyển màu mượt</h3>
+        <p class="card-description">Dùng transition để màu nền và chữ chuyển dần, không bị giật.</p>
+      </article>
+    </section>
+
+    <p class="theme-status" id="theme-status" aria-live="polite">
+      Đây là giao diện ở chế độ SÁNG (đang bật).
+    </p>
+  </main>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
