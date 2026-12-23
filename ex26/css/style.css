@@ -1,0 +1,34 @@
+:root {
+  color-scheme: light dark;
+  --club-card-max-width: 720px;
+  --club-card-radius: 12px;
+  --dark-card-surface: #1e293b;
+  --dark-card-border: #334155;
+}
+
+.club-card {
+  max-width: var(--club-card-max-width);
+  border-radius: var(--club-card-radius);
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .club-card {
+    background-color: var(--dark-card-surface);
+    border-color: var(--dark-card-border);
+  }
+}
+
+@media (max-width: 576px) {
+  .club-card .card-body {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .club-card *,
+  .club-card *::before,
+  .club-card *::after {
+    transition: none;
+  }
+}
