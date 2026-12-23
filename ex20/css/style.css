@@ -311,3 +311,111 @@ body {
 .preview-image.effect-alpha {
   filter: opacity(0.45);
 }
+
+/* Light mode adaptation (preserves spec showcase #1C2226 and active blue #0D6EFD) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-page-bg: var(--color-page-bg-light);
+    --color-panel-bg: var(--color-panel-bg-light);
+    --color-showcase-border: var(--color-showcase-border-light);
+    --color-button-bg: var(--color-button-bg-light);
+    --color-button-border: var(--color-button-border-light);
+    --color-button-hover: var(--color-button-hover-light);
+    --color-text: var(--color-text-light);
+    --color-muted: var(--color-muted-light);
+    --shadow-panel: var(--shadow-panel-light);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-page-bg: var(--color-page-bg-light);
+  --color-panel-bg: var(--color-panel-bg-light);
+  --color-showcase-border: var(--color-showcase-border-light);
+  --color-button-bg: var(--color-button-bg-light);
+  --color-button-border: var(--color-button-border-light);
+  --color-button-hover: var(--color-button-hover-light);
+  --color-text: var(--color-text-light);
+  --color-muted: var(--color-muted-light);
+  --shadow-panel: var(--shadow-panel-light);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page-bg: var(--color-page-bg-dark);
+  --color-panel-bg: var(--color-panel-bg-dark);
+  --color-showcase-border: var(--color-showcase-border-dark);
+  --color-button-bg: var(--color-button-bg-dark);
+  --color-button-border: var(--color-button-border-dark);
+  --color-button-hover: var(--color-button-hover-dark);
+  --color-text: var(--color-text-dark);
+  --color-muted: var(--color-muted-dark);
+  --shadow-panel: var(--shadow-panel-dark);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --color-page-bg: light-dark(var(--color-page-bg-light), var(--color-page-bg-dark));
+    --color-panel-bg: light-dark(var(--color-panel-bg-light), var(--color-panel-bg-dark));
+    --color-showcase-border: light-dark(var(--color-showcase-border-light), var(--color-showcase-border-dark));
+    --color-button-bg: light-dark(var(--color-button-bg-light), var(--color-button-bg-dark));
+    --color-button-border: light-dark(var(--color-button-border-light), var(--color-button-border-dark));
+    --color-button-hover: light-dark(var(--color-button-hover-light), var(--color-button-hover-dark));
+    --color-text: light-dark(var(--color-text-light), var(--color-text-dark));
+    --color-muted: light-dark(var(--color-muted-light), var(--color-muted-dark));
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 14px 10px;
+  }
+
+  .filter-lab {
+    padding: 18px 14px 20px;
+  }
+
+  .lab-header {
+    flex-wrap: wrap;
+  }
+
+  .showcase-frame {
+    padding: 18px 14px;
+  }
+
+  .preview-image {
+    width: 180px;
+    height: 180px;
+  }
+
+  .image-stage {
+    min-height: 196px;
+  }
+
+  .effect-button {
+    flex: 1 1 calc(33.333% - 10px);
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .preview-image,
+  .effect-button {
+    transition: none;
+  }
+
+  .effect-button:active {
+    transform: none;
+  }
+}
