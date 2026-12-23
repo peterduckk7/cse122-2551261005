@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ứng dụng In lịch tờ theo Ngày – Tháng – Năm mô phỏng lịch bloc truyền thống, tự động tính thứ trong tuần và hiển thị lời chào theo buổi.">
+  <meta name="color-scheme" content="light dark">
+  <title>Bài 12: In lịch tờ theo Ngày – Tháng – Năm</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="calendar-app">
+    <header class="app-header">
+      <h1 class="app-title">In lịch tờ</h1>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Chuyển sang giao diện tối"
+        aria-pressed="false"
+      >
+        <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+        <span class="theme-toggle-label">Tối</span>
+      </button>
+    </header>
+
+    <section class="calendar-section" aria-labelledby="calendar-heading">
+      <h2 id="calendar-heading" class="visually-hidden">Tờ lịch bloc</h2>
+      <div class="calendar-sheet" id="calendar-result" aria-live="polite" aria-atomic="true">
+        <div class="calendar-year" id="calendar-year">2026</div>
+        <div class="calendar-month" id="calendar-month">Tháng 12</div>
+        <div class="calendar-day" id="calendar-day">24</div>
+        <div class="calendar-weekday" id="calendar-weekday">Thứ Năm</div>
+      </div>
+    </section>
+
+    <p class="greeting-message" id="greeting-message" aria-live="polite">Chào buổi sáng!</p>
+
+    <section class="lookup-section" aria-labelledby="lookup-heading">
+      <h2 id="lookup-heading" class="visually-hidden">Biểu mẫu tra cứu ngày tháng năm</h2>
+      <form class="calendar-form" id="calendar-form" novalidate>
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="day-input">Ngày</label>
+            <input
+              class="field-input"
+              type="number"
+              id="day-input"
+              name="day"
+              inputmode="numeric"
+              min="1"
+              max="31"
+              step="1"
+              value="24"
+              enterkeyhint="next"
+              required
+              aria-invalid="false"
+            >
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="month-input">Tháng</label>
+            <input
+              class="field-input"
+              type="number"
+              id="month-input"
+              name="month"
+              inputmode="numeric"
+              min="1"
+              max="12"
+              step="1"
+              value="12"
+              enterkeyhint="next"
+              required
+              aria-invalid="false"
+            >
+          </div>
+
+          <div class="field-group field-group--year">
+            <label class="field-label" for="year-input">Năm</label>
+            <input
+              class="field-input"
+              type="number"
+              id="year-input"
+              name="year"
+              inputmode="numeric"
+              min="1"
+              max="9999"
+              step="1"
+              value="2026"
+              enterkeyhint="done"
+              required
+              aria-invalid="false"
+            >
+          </div>
+
+          <button type="submit" class="submit-button">In lịch</button>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
