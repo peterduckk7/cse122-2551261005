@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light dark;
+  --scenic-img-height: 175px;
+  --card-hover-lift: -4px;
+  --dark-surface: #1e293b;
+}
+
+.card-img-top {
+  height: var(--scenic-img-height);
+  object-fit: cover;
+}
+
+.scenic-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.scenic-card:hover {
+  transform: translateY(var(--card-hover-lift));
+}
+
+@media (prefers-color-scheme: dark) {
+  .scenic-card,
+  .accordion {
+    background-color: var(--dark-surface);
+  }
+}
+
+@media (max-width: 576px) {
+  .card-img-top {
+    height: 165px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scenic-card {
+    transition: none;
+  }
+
+  .scenic-card:hover {
+    transform: none;
+  }
+}
