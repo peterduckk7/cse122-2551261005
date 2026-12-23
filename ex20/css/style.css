@@ -1,0 +1,257 @@
+:root {
+  color-scheme: dark light;
+
+  /* Raw color palette tokens */
+  --color-page-bg-dark: #0D1117;
+  --color-page-bg-light: #EEF2F6;
+
+  --color-panel-bg-dark: #131920;
+  --color-panel-bg-light: #FFFFFF;
+
+  --color-showcase-bg: #1C2226;
+  --color-showcase-border-dark: #2B343C;
+  --color-showcase-border-light: #CBD5E1;
+
+  --color-button-bg-dark: #212830;
+  --color-button-bg-light: #2B333C;
+  --color-button-border-dark: #38434F;
+  --color-button-border-light: #475569;
+  --color-button-hover-dark: #2D3742;
+  --color-button-hover-light: #3B4654;
+
+  --color-active-blue: #0D6EFD;
+  --color-active-blue-hover: #0B5ED7;
+
+  --color-text-dark: #F1F5F9;
+  --color-text-light: #1E293B;
+  --color-muted-dark: #94A3B8;
+  --color-muted-light: #475569;
+
+  --color-gold-start: #FFF3B0;
+  --color-gold-mid: #E0A800;
+  --color-gold-end: #B8860B;
+
+  --shadow-panel-dark: 0 18px 46px rgba(0, 0, 0, 0.48);
+  --shadow-panel-light: 0 14px 36px rgba(15, 23, 42, 0.12);
+
+  /* Active semantic tokens (dark lab default matching target spec) */
+  --color-page-bg: var(--color-page-bg-dark);
+  --color-panel-bg: var(--color-panel-bg-dark);
+  --color-showcase-border: var(--color-showcase-border-dark);
+  --color-button-bg: var(--color-button-bg-dark);
+  --color-button-border: var(--color-button-border-dark);
+  --color-button-hover: var(--color-button-hover-dark);
+  --color-text: var(--color-text-dark);
+  --color-muted: var(--color-muted-dark);
+  --shadow-panel: var(--shadow-panel-dark);
+
+  /* Typography & layout tokens */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Times New Roman", Cambria, serif;
+  --font-mono: "Consolas", "SFMono-Regular", Menlo, monospace;
+  --radius-panel: 16px;
+  --radius-showcase: 12px;
+  --radius-button: 8px;
+  --max-width: 760px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-block-size: 100dvh;
+  padding: 24px 16px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  background-color: var(--color-page-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.svg-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.filter-lab {
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 24px 28px 28px;
+  background-color: var(--color-panel-bg);
+  border: 1px solid var(--color-showcase-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.lab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 18px;
+}
+
+.lab-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-button-border);
+  border-radius: 999px;
+  background-color: var(--color-button-bg);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-button-hover);
+  border-color: var(--color-active-blue);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--color-active-blue);
+  outline-offset: 2px;
+}
+
+/* Central dark showcase frame */
+.showcase-frame {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 24px 22px;
+  background-color: var(--color-showcase-bg);
+  border: 1px solid var(--color-showcase-border);
+  border-radius: var(--radius-showcase);
+  text-align: center;
+}
+
+.image-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 232px;
+  padding: 8px;
+}
+
+.preview-image {
+  display: block;
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  transition: filter 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* Artistic metallic gold gradient text using background-clip: text */
+.art-caption {
+  margin: 12px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 2.2rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background-image: linear-gradient(
+    135deg,
+    var(--color-gold-start) 0%,
+    var(--color-gold-mid) 45%,
+    #FFF8DC 60%,
+    var(--color-gold-end) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.effect-status {
+  margin: 14px 0 18px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.effect-status code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(13, 110, 253, 0.14);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* 13-button control bar */
+.control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.effect-button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-button-border);
+  border-radius: var(--radius-button);
+  background-color: var(--color-button-bg);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.effect-button:hover {
+  background-color: var(--color-button-hover);
+  border-color: var(--color-active-blue);
+}
+
+.effect-button:active {
+  transform: scale(0.96);
+}
+
+.effect-button:focus-visible {
+  outline: 3px solid var(--color-active-blue);
+  outline-offset: 2px;
+}
+
+.effect-button.is-active {
+  background-color: var(--color-active-blue);
+  border-color: var(--color-active-blue);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.28);
+}
+
+.effect-button.is-active:hover {
+  background-color: var(--color-active-blue-hover);
+}
