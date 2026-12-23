@@ -9,6 +9,9 @@ Kho lưu trữ mã nguồn các bài tập thực hành môn **Phát triển ứ
 - `ex01/` – `ex11/`: Các bài tập HTML5 & CSS3 cơ bản và bố cục giao diện.
 - **`ex12/`**: **Bài 12 — Ứng dụng In lịch tờ theo Ngày – Tháng – Năm** (Lịch bloc truyền thống, tính thứ bằng `Date` & `Intl.DateTimeFormat`, lời chào theo buổi, kiểm tra ngày hợp lệ, CSS variables, responsive & dark mode).
 - `ex13/`: Bài 13 — Đồng hồ điện tử hiển thị giờ thực bằng ảnh số.
+- **`ex14/`**: **Bài 14 — Trang chuyên đề “6 Kỳ quan thiên nhiên Việt Nam”** (Kết xuất thẻ động từ mảng dữ liệu JS, lưới CSS Grid 3 cột × 2 hàng, responsive & dark mode).
+- **`ex15/`**: **Bài 15 — Ứng dụng Máy tính bỏ túi đơn giản (Calculator)** (Bàn phím Grid 4×5, nút `0` chiếm 2 cột, bộ phân tích biểu thức an toàn không dùng `eval()`, hỗ trợ bàn phím & dark mode).
+- **`ex16/`**: **Bài 16 — Ứng dụng Quản lý danh sách việc cần làm (To-do List)** (Quản lý mảng trạng thái công việc, thêm/xoá/đánh dấu hoàn thành, bộ đếm tự động, `localStorage` & dark mode).
 - `ex17/`: Bài 17 — Biểu mẫu đăng ký tài khoản có kiểm tra dữ liệu (Form Validation).
 
 ## Installation & Usage
@@ -20,13 +23,11 @@ Dự án sử dụng thuần HTML5, CSS3 và JavaScript, không cần cài đặ
    git clone https://github.com/peterduckk7/cse122-2551261005.git
    cd cse122-2551261005
    ```
-2. Mở trực tiếp tệp `index.html` trong thư mục bài tập muốn xem bằng trình duyệt hoặc chạy qua **Live Server** (VS Code).
-   - Ví dụ, để mở **Bài 12**, mở tệp `ex12/index.html`.
-   - Xem hướng dẫn chi tiết từng bài tại `ex12/README.md`.
-
-## Preview (Bài 12)
-
-![Giao diện Bài 12 - Ứng dụng In lịch tờ](ex12/screenshots/ex12.png)
+2. Mở trực tiếp tệp `index.html` trong thư mục bài tập muốn xem bằng trình duyệt hoặc chạy qua **Live Server** (VS Code):
+   - Bài 12: `ex12/index.html` (xem thêm `ex12/README.md`)
+   - Bài 14: `ex14/index.html` (xem thêm `ex14/README.md`)
+   - Bài 15: `ex15/index.html` (xem thêm `ex15/README.md`)
+   - Bài 16: `ex16/index.html` (xem thêm `ex16/README.md`)
 
 ## Author / Contact
 
