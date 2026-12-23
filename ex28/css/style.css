@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light dark;
+  --showcase-max-width: 900px;
+  --slide-height: 360px;
+  --slide-height-mobile: 250px;
+  --dark-pane-bg: #1e293b;
+  --dark-pane-border: #334155;
+}
+
+.container {
+  max-width: var(--showcase-max-width);
+}
+
+.carousel-photo {
+  height: var(--slide-height);
+  object-fit: cover;
+}
+
+.carousel-caption-box {
+  min-width: 240px;
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .tab-content {
+    background-color: var(--dark-pane-bg);
+    border-color: var(--dark-pane-border);
+    color: #f1f5f9;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-photo {
+    height: var(--slide-height-mobile);
+  }
+
+  .carousel-caption-box {
+    min-width: 190px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel *,
+  .tab-pane {
+    transition: none;
+  }
+}
