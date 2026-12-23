@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light dark;
+  --sidebar-width: 230px;
+  --kpi-progress-height: 6px;
+  --kpi-hover-lift: -3px;
+  --dark-card-surface: #1e293b;
+  --dark-header-surface: #172033;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);
+}
+
+.progress {
+  --bs-progress-height: var(--kpi-progress-height);
+  height: var(--kpi-progress-height);
+}
+
+.kpi-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(var(--kpi-hover-lift));
+}
+
+@media (prefers-color-scheme: dark) {
+  .kpi-card,
+  .chapter-card {
+    background-color: var(--dark-card-surface);
+  }
+
+  .chapter-card .card-header {
+    background-color: var(--dark-header-surface);
+    color: #f1f5f9;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    width: 100%;
+    flex: 0 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpi-card {
+    transition: none;
+  }
+
+  .kpi-card:hover {
+    transform: none;
+  }
+}
