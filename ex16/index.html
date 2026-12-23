@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ứng dụng Quản lý danh sách việc cần làm (To-do List) cho phép thêm mới, đánh dấu hoàn thành, xoá công việc và tự động đếm số việc còn lại.">
+  <meta name="color-scheme" content="light dark">
+  <title>Bài 16: Danh sách việc cần làm (To-do List)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page-container">
+    <article class="todo-app" aria-labelledby="app-title">
+      <header class="app-header">
+        <div class="header-top">
+          <h1 class="app-title" id="app-title">Danh sách việc cần làm</h1>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Chuyển sang giao diện tối"
+            aria-pressed="false"
+          >
+            <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+            <span class="theme-toggle-label">Tối</span>
+          </button>
+        </div>
+        <p class="app-subtitle">Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.</p>
+      </header>
+
+      <section class="input-section" aria-labelledby="add-task-heading">
+        <h2 id="add-task-heading" class="visually-hidden">Thêm công việc mới</h2>
+        <form class="todo-form" id="todo-form" novalidate>
+          <label for="todo-input" class="visually-hidden">Nhập tên công việc mới</label>
+          <input
+            type="text"
+            class="todo-input"
+            id="todo-input"
+            name="task"
+            placeholder="Hoàn thành bài tập Lập trình Web"
+            autocomplete="off"
+            maxlength="120"
+            enterkeyhint="done"
+            required
+            aria-invalid="false"
+          >
+          <button type="submit" class="add-button">Thêm</button>
+        </form>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </section>
+
+      <section class="list-section" aria-labelledby="task-list-heading">
+        <h2 id="task-list-heading" class="visually-hidden">Danh sách công việc hiện tại</h2>
+        <ul class="todo-list" id="todo-list"></ul>
+        <p class="empty-state" id="empty-state" hidden>Chưa có công việc nào. Hãy thêm công việc đầu tiên ở phía trên!</p>
+      </section>
+
+      <footer class="app-footer">
+        <p class="remaining-counter" id="remaining-counter" aria-live="polite">Còn 2 việc chưa hoàn thành</p>
+      </footer>
+    </article>
+  </main>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
