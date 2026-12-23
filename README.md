@@ -15,6 +15,7 @@ Kho lưu trữ mã nguồn các bài tập thực hành môn **Phát triển ứ
 - `ex17/`: Bài 17 — Biểu mẫu đăng ký tài khoản có kiểm tra dữ liệu (Form Validation).
 - **`ex18/`**: **Bài 18 — Bài viết “Bông điên điển” & Danh sách ẩm thực 2 cột** (CSS Grid `2fr 1fr`, Drop Cap `p:first-of-type::first-letter`, hộp `<aside>` `columns: 2`, CSS variables, responsive & dark mode).
 - **`ex19/`**: **Bài 19 — Trang địa danh “Mũi Né – Huyền bí và quyến rũ”** (CSS Grid `300px 1fr`, tiêu đề vàng đồng `text-shadow` kép, khung viền nét đứt `#E07B00`, CSS variables, responsive & dark mode).
+- **`ex20/`**: **Bài 20 — Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter** (13 hiệu ứng CSS3 Filter/Transform & SVG `<filter>` gợn sóng, chữ vàng ánh kim `background-clip: text`, hỗ trợ phím mũi tên, responsive & dark/light mode).
 
 ## Installation & Usage
 
@@ -32,6 +33,7 @@ Dự án sử dụng thuần HTML5, CSS3 và JavaScript, không cần cài đặ
    - Bài 16: `ex16/index.html` (xem thêm `ex16/README.md`)
    - Bài 18: `ex18/index.html` (xem thêm `ex18/README.md`)
    - Bài 19: `ex19/index.html` (xem thêm `ex19/README.md`)
+   - Bài 20: `ex20/index.html` (xem thêm `ex20/README.md`)
 
 ## Author / Contact
 
