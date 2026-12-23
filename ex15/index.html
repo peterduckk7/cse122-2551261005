@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ứng dụng Máy tính bỏ túi đơn giản hỗ trợ biểu thức ngoặc, phần trăm, phím bấm trực tiếp và bộ phân tích biểu thức an toàn không dùng eval.">
+  <meta name="color-scheme" content="light dark">
+  <title>Bài 15: Máy tính bỏ túi đơn giản</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="calculator" aria-labelledby="calculator-title">
+    <header class="calculator-header">
+      <h1 class="calculator-title" id="calculator-title">Máy tính bỏ túi</h1>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Chuyển sang giao diện tối"
+        aria-pressed="false"
+      >
+        <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+        <span class="theme-toggle-label">Tối</span>
+      </button>
+    </header>
+
+    <section class="display-section" aria-labelledby="display-heading">
+      <h2 id="display-heading" class="visually-hidden">Màn hình hiển thị phép tính và kết quả</h2>
+      <div class="calculator-display">
+        <div class="expression-line" id="expression-line" aria-live="polite"></div>
+        <div class="result-line" id="result-line" aria-live="polite" aria-atomic="true">0</div>
+      </div>
+    </section>
+
+    <section class="keypad-section" aria-labelledby="keypad-heading">
+      <h2 id="keypad-heading" class="visually-hidden">Bàn phím máy tính</h2>
+      <div class="calculator-keypad" id="calculator-keypad">
+        <button type="button" class="key-button key-clear" data-key="C" aria-label="Xoá sạch">C</button>
+        <button type="button" class="key-button key-operator" data-key="()" aria-label="Ngoặc đơn">( )</button>
+        <button type="button" class="key-button key-operator" data-key="%" aria-label="Phần trăm">%</button>
+        <button type="button" class="key-button key-operator" data-key="/" aria-label="Chia">÷</button>
+
+        <button type="button" class="key-button key-number" data-key="7">7</button>
+        <button type="button" class="key-button key-number" data-key="8">8</button>
+        <button type="button" class="key-button key-number" data-key="9">9</button>
+        <button type="button" class="key-button key-operator" data-key="*" aria-label="Nhân">×</button>
+
+        <button type="button" class="key-button key-number" data-key="4">4</button>
+        <button type="button" class="key-button key-number" data-key="5">5</button>
+        <button type="button" class="key-button key-number" data-key="6">6</button>
+        <button type="button" class="key-button key-operator" data-key="-" aria-label="Trừ">−</button>
+
+        <button type="button" class="key-button key-number" data-key="1">1</button>
+        <button type="button" class="key-button key-number" data-key="2">2</button>
+        <button type="button" class="key-button key-number" data-key="3">3</button>
+        <button type="button" class="key-button key-operator" data-key="+" aria-label="Cộng">+</button>
+
+        <button type="button" class="key-button key-number key-zero" data-key="0">0</button>
+        <button type="button" class="key-button key-number" data-key="." aria-label="Dấu thập phân">.</button>
+        <button type="button" class="key-button key-equals" data-key="=" aria-label="Bằng">=</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
