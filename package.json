@@ -1,0 +1,24 @@
+{
+  "name": "cse122-2551261005",
+  "version": "1.0.0",
+  "description": "Kho bài tập thực hành môn Phát triển ứng dụng Web cơ bản (CSE122) — HTML5, CSS3, JavaScript ES6+ và Bootstrap 6.",
+  "private": true,
+  "scripts": {
+    "serve": "npx --yes serve .",
+    "test": "echo \"Static HTML5/CSS3/JS repository — open exNN/index.html in browser or Live Server\""
+  },
+  "keywords": [
+    "cse122",
+    "html5",
+    "css3",
+    "javascript",
+    "bootstrap-6",
+    "responsive-web-design"
+  ],
+  "author": "Đinh Văn Đức <dinhvanduc1812@gmail.com> (2551261005)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peterduckk7/cse122-2551261005.git"
+  }
+}
