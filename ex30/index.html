@@ -14,12 +14,12 @@
     <div class="row g-0 min-vh-100">
       <aside class="sidebar bg-inverse fg-white p-5" aria-label="Điều hướng quản trị">
         <h5 class="fw-bold border-bottom pb-3">CSE.TLU Admin</h5>
-        <ul class="nav flex-column gap-1 mt-5">
+        <ul class="nav flex-column gap-1 mt-5" id="admin-sidebar-nav">
           <li class="nav-item">
             <a
               class="nav-link w-100 justify-content-start active bg-primary fg-white rounded"
               aria-current="page"
-              href="#"
+              href="#kpi-cards"
             >
               Tổng quan
             </a>
@@ -42,15 +42,24 @@
         </ul>
       </aside>
 
-      <main class="col p-7">
+      <main class="col p-7 d-flex flex-column">
         <h1 class="visually-hidden">Bảng điều khiển quản trị CSE.TLU Admin</h1>
 
         <div class="d-flex justify-content-between align-items-center mb-7 flex-wrap gap-3">
           <h3 class="fw-bold mb-0">Bảng điều khiển học phần Web</h3>
-          <button type="button" class="btn-solid theme-primary btn-sm">+ Thêm bài tập</button>
+          <button
+            type="button"
+            class="btn-solid theme-primary btn-sm"
+            id="add-assignment-btn"
+            data-bs-toggle="dialog"
+            data-bs-target="#add-assignment-dialog"
+          >
+            + Thêm bài tập
+          </button>
         </div>
 
-        <section id="kpi-cards" aria-label="Chỉ số thống kê học phần">
+        <section id="kpi-cards" aria-labelledby="kpi-section-heading">
+          <h2 id="kpi-section-heading" class="visually-hidden">Chỉ số thống kê học phần</h2>
           <div class="row g-5 mb-7">
             <div class="md:col-3">
               <div class="card shadow-sm border-0 h-100 kpi-card">
@@ -75,7 +84,7 @@
               <div class="card shadow-sm border-0 h-100 kpi-card">
                 <div class="card-body">
                   <div class="fg-3 text-sm">Đã nộp</div>
-                  <h3 class="fw-bold fg-success mb-0 my-2">96</h3>
+                  <h3 class="fw-bold fg-success mb-0 my-2" id="submitted-count">96</h3>
                   <div
                     class="progress mt-3"
                     role="progressbar"
@@ -130,10 +139,11 @@
           </div>
         </section>
 
-        <section id="chapter-progress" aria-label="Tiến độ học tập theo chương">
+        <section id="chapter-progress" aria-labelledby="chapter-section-heading">
+          <h2 id="chapter-section-heading" class="visually-hidden">Tiến độ học tập theo chương</h2>
           <div class="card shadow-sm border-0 chapter-card">
             <div class="card-header bg-white fw-bold">Tiến độ theo chương</div>
-            <ul class="list-group list-group-flush">
+            <ul class="list-group list-group-flush" id="chapter-list">
               <li class="list-group-item d-flex justify-content-between align-items-center">
                 <span>Chương 1: HTML5 Cơ bản</span>
                 <span class="badge theme-success">Hoàn thành 100%</span>
@@ -153,10 +163,51 @@
             </ul>
           </div>
         </section>
+
+        <p id="dashboard-live-status" class="visually-hidden" aria-live="polite"></p>
+
+        <footer class="dashboard-footer text-center mt-auto pt-7">
+          © 2026 CSE.TLU Admin — Hệ thống quản trị học phần Phát triển Ứng dụng Web
+        </footer>
       </main>
     </div>
   </div>
 
+  <dialog class="dialog" id="add-assignment-dialog" aria-labelledby="add-dialog-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title" id="add-dialog-title">Thêm chuyên đề / bài tập mới</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Đóng hộp thoại"></button>
+    </div>
+    <form id="add-assignment-form">
+      <div class="dialog-body">
+        <div class="form-field mb-5">
+          <label for="assignment-title-input" class="form-label fw-semibold">Tên chương hoặc bài tập</label>
+          <input
+            type="text"
+            id="assignment-title-input"
+            class="form-control"
+            placeholder="Ví dụ: Chương 5: Đồ án tổng hợp"
+            required
+          >
+        </div>
+        <div class="form-field">
+          <label for="assignment-status-select" class="form-label fw-semibold">Trạng thái tiến độ</label>
+          <select id="assignment-status-select" class="form-control">
+            <option value="theme-warning|Mới mở 50%">Mới mở 50%</option>
+            <option value="theme-info|Đang học 70%">Đang học 70%</option>
+            <option value="theme-primary|Đang học 85%">Đang học 85%</option>
+            <option value="theme-success|Hoàn thành 100%">Hoàn thành 100%</option>
+          </select>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Huỷ</button>
+        <button type="submit" class="btn-solid theme-primary">Lưu bài tập</button>
+      </div>
+    </form>
+  </dialog>
+
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
