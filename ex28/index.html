@@ -13,7 +13,8 @@
   <main class="container">
     <h1 class="text-center fg-primary fw-bold mb-7">Khám phá điểm đến</h1>
 
-    <section aria-label="Bộ trình chiếu ảnh danh thắng">
+    <section aria-labelledby="carousel-section-heading">
+      <h2 id="carousel-section-heading" class="visually-hidden">Bộ trình chiếu ảnh danh thắng</h2>
       <div
         id="trinh"
         class="carousel carousel-overlay slide rounded overflow-hidden shadow"
@@ -27,6 +28,7 @@
               alt="Vịnh Hạ Long — Kỳ quan thiên nhiên thế giới"
               width="900"
               height="360"
+              fetchpriority="high"
               decoding="async"
             >
             <div class="position-absolute bottom-0 start-50 translate-middle-x mb-12 bg-black bg-opacity-50 fg-white text-center rounded px-7 py-3 carousel-caption-box">
@@ -115,7 +117,8 @@
       </div>
     </section>
 
-    <section aria-label="Thông tin chi tiết hành trình">
+    <section aria-labelledby="tabs-section-heading">
+      <h2 id="tabs-section-heading" class="visually-hidden">Thông tin chi tiết hành trình</h2>
       <div class="d-flex justify-content-center mt-9">
         <ul class="nav nav-pills" role="tablist">
           <li class="nav-item" role="presentation">
