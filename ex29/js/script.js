@@ -134,6 +134,17 @@ if (pagination && tableBody) {
       syncPaginationState(currentPage + 1);
     }
   });
+
+  // Keyboard navigation support (ArrowLeft / ArrowRight) when focused inside pagination
+  pagination.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" && currentPage > 1) {
+      event.preventDefault();
+      syncPaginationState(currentPage - 1);
+    } else if (event.key === "ArrowRight" && currentPage < pageItems.length) {
+      event.preventDefault();
+      syncPaginationState(currentPage + 1);
+    }
+  });
 }
 
 syncBootstrapTheme();
