@@ -7,6 +7,7 @@
   const titleInput = document.getElementById("assignment-title-input");
   const statusSelect = document.getElementById("assignment-status-select");
   const chapterList = document.getElementById("chapter-list");
+  const submittedCountEl = document.getElementById("submitted-count");
   const liveStatus = document.getElementById("dashboard-live-status");
   const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -66,6 +67,13 @@
 
       li.append(titleSpan, badgeSpan);
       chapterList.append(li);
+
+      if (badgeTheme === "theme-success" && submittedCountEl) {
+        const currentSubmitted = Number.parseInt(submittedCountEl.textContent || "96", 10);
+        if (!Number.isNaN(currentSubmitted)) {
+          submittedCountEl.textContent = String(currentSubmitted + 1);
+        }
+      }
 
       if (liveStatus) {
         liveStatus.textContent = `Đã thêm mục mới: ${rawTitle} (${badgeSpan.textContent}).`;
