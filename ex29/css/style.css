@@ -2,8 +2,13 @@
   color-scheme: light dark;
   --table-card-max-width: 960px;
   --table-card-radius: 12px;
+  --focus-ring-color: #2563eb;
+  --duration-fast: 0.2s;
   --dark-card-surface: #1e293b;
   --dark-card-border: #334155;
+  --footer-muted-light: #64748b;
+  --footer-muted-dark: #94a3b8;
+  --footer-muted: var(--footer-muted-light);
 }
 
 .student-card {
@@ -12,7 +17,25 @@
   border-radius: var(--table-card-radius);
 }
 
+.page-link {
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.page-link:focus-visible {
+  outline: 3px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+.table-footer {
+  color: var(--footer-muted);
+  font-size: 0.875rem;
+}
+
 @media (prefers-color-scheme: dark) {
+  :root {
+    --footer-muted: var(--footer-muted-dark);
+  }
+
   .student-card {
     background-color: var(--dark-card-surface);
     border-color: var(--dark-card-border);
