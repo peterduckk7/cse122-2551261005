@@ -3,13 +3,28 @@
   --sidebar-width: 230px;
   --kpi-progress-height: 6px;
   --kpi-hover-lift: -3px;
+  --focus-ring-color: #3b82f6;
+  --duration-fast: 0.2s;
   --dark-card-surface: #1e293b;
   --dark-header-surface: #172033;
+  --footer-muted-light: #64748b;
+  --footer-muted-dark: #94a3b8;
+  --footer-muted: var(--footer-muted-light);
 }
 
 .sidebar {
   width: var(--sidebar-width);
   flex: 0 0 var(--sidebar-width);
+}
+
+.sidebar .nav-link {
+  transition: background-color var(--duration-fast) ease, opacity var(--duration-fast) ease;
+}
+
+.sidebar .nav-link:focus-visible,
+#add-assignment-btn:focus-visible {
+  outline: 3px solid var(--focus-ring-color);
+  outline-offset: 2px;
 }
 
 .progress {
@@ -18,14 +33,23 @@
 }
 
 .kpi-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
 
 .kpi-card:hover {
   transform: translateY(var(--kpi-hover-lift));
 }
 
+.dashboard-footer {
+  color: var(--footer-muted);
+  font-size: 0.875rem;
+}
+
 @media (prefers-color-scheme: dark) {
+  :root {
+    --footer-muted: var(--footer-muted-dark);
+  }
+
   .kpi-card,
   .chapter-card {
     background-color: var(--dark-card-surface);
@@ -45,6 +69,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sidebar .nav-link,
   .kpi-card {
     transition: none;
   }
